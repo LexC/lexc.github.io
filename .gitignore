@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 node_modules/
 dist/
+/.goto-internal.md
 src/portfolio/static/css/site.css
 *.egg-info/
 build/

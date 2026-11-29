@@ -1,5 +1,6 @@
 """Compile CSS and freeze the portfolio. Run from any working directory."""
 import argparse
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,10 +24,14 @@ def build(output_dir=None):
             raise ValueError("Alternative output directory must be empty or nonexistent")
         if destination == ROOT or destination in ROOT.parents:
             raise ValueError("Output must not be the project or an ancestor directory")
-    npm = shutil.which("npm.cmd") or shutil.which("npm")
+    node_directory = ROOT / ".venv" / "node"
+    node_bin = node_directory if os.name == "nt" else node_directory / "bin"
+    env = os.environ.copy()
+    env["PATH"] = os.pathsep.join((str(node_bin), env.get("PATH", os.defpath)))
+    npm = shutil.which("npm.cmd" if os.name == "nt" else "npm", path=env["PATH"])
     if not npm:
-        raise RuntimeError("npm is required; install Node.js and run npm ci first")
-    subprocess.run([npm, "run", "css:build"], cwd=ROOT, check=True)
+        raise RuntimeError("npm is required. Run python scripts/setup_pc.py to set up the build tools.")
+    subprocess.run([npm, "run", "css:build"], cwd=ROOT, env=env, check=True)
     app = create_app()
     app.config.update(FREEZER_DESTINATION=str(destination), FREEZER_RELATIVE_URLS=False,
                       FREEZER_REMOVE_EXTRA_FILES=destination == DEFAULT_OUTPUT)

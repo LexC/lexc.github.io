@@ -1,0 +1,63 @@
+{% from "components/experience-icon.html" import experience_icon %}
+{% from "components/project-icon.html" import project_icon %}
+<dialog class="goto-dialog" id="goto-details" aria-labelledby="goto-title">
+  <header class="goto-header">
+    <h2 id="goto-title">GOTO</h2>
+    <form method="dialog">
+      <button class="goto-close" type="submit" aria-label="Close GOTO project details" autofocus>
+        {{ project_icon("close") }}
+      </button>
+    </form>
+  </header>
+  <div class="goto-scroll" role="region" aria-label="Project case study" tabindex="0">
+    <p class="goto-accent">{{ goto_details.subtitle }}</p>
+    <p class="goto-meta">{{ goto_details.classification }}</p>
+
+    <dl class="goto-metrics" aria-label="Engineering metrics">
+      {% for label, figure in goto_details.metrics %}
+        <div><dt>{{ label }}</dt><dd>{{ figure }}</dd></div>
+      {% endfor %}
+    </dl>
+
+    <section class="goto-section">
+      <h3 class="card-title">The Platform</h3>
+      {% for paragraph in goto_details.overview %}<p>{{ paragraph }}</p>{% endfor %}
+    </section>
+
+    <section class="goto-section">
+      <h3 class="card-title">From Concept to Platform</h3>
+      <p class="goto-accent">{{ goto_details.role }}</p>
+      <p>{{ goto_details.contribution }}</p>
+    </section>
+
+    <section class="goto-section">
+      <h3 class="card-title">Engineering Capabilities</h3>
+      <ul class="goto-grid goto-capabilities" role="list">
+        {% for icon, title, description in goto_details.capabilities %}
+          <li>
+            <span class="goto-capability-icon">
+              {% if icon in ("sigma", "network") %}{{ experience_icon(icon, "goto-icon") }}{% else %}{{ project_icon(icon) }}{% endif %}
+            </span>
+            <div><h4>{{ title }}</h4><p>{{ description }}</p></div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="goto-section">
+      <h3 class="card-title">Creating Organizational Value</h3>
+      <ul class="goto-grid goto-value" role="list">
+        {% for icon, title, description in goto_details.value %}
+          <li>
+            {% if icon == "network" %}{{ experience_icon(icon, "goto-icon", size=20) }}{% else %}{{ project_icon(icon) }}{% endif %}
+            <h4>{{ title }}</h4><p>{{ description }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <footer class="goto-section goto-notice">
+      {{ project_icon("lock", 16) }}<p>{{ goto_details.notice }}</p>
+    </footer>
+  </div>
+</dialog>

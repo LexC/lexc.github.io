@@ -1,6 +1,7 @@
 """Rendering, content, and image checks for the portfolio."""
 
 import re
+from html import unescape
 from io import BytesIO
 from pathlib import Path
 from html.parser import HTMLParser
@@ -127,13 +128,49 @@ def test_projects_keep_internal_work_private_and_public_work_linked():
     internal = html.split('class="project-card project-card-internal"', 1)[1].split('</article>', 1)[0]
     assert "GOTO" in internal
     assert "Internal / Proprietary" in internal
-    assert "Initiated and developed the original framework" in internal
+    assert "Integrated Analytical Software Platform" in internal
+    descriptions = re.findall(r'<p class="project-description body-copy">(.*?)</p>', internal)
+    goto = next(project for project in content.PROJECTS if project["name"] == "GOTO")
+    assert [unescape(description) for description in descriptions] == [
+        goto["detail"], goto["responsibilities"],
+    ]
+    assert re.findall(r'<li>(.*?)</li>', internal) == [
+        "Scientific Computing", "Software Architecture", "Data Engineering", "Automation", "Technical Leadership",
+    ]
+    assert re.findall(r'<h[1-6]\b[^>]*>(.*?)</h[1-6]>', internal) == ["GOTO"]
     assert "<a " not in internal
-    assert "GOTO (Game Outcome Testing Optimizer)" in internal
-    assert "<strong>My role</strong>" in internal
+    assert "Outcome Testing" not in html
+    assert "My role" not in internal
     assert "View on GitHub" not in html
     for url in ("https://github.com/LexC/NuFlow", "https://github.com/LexC/Fraud_Classifier"):
         assert f'class="project-access project-access-link" href="{url}"' in html
+
+
+
+def test_goto_metrics_appear_only_in_the_details():
+    html = create_app(testing=True).test_client().get("/").get_data(as_text=True)
+    assert html.count('aria-controls="goto-details"') == 1
+    assert '<dialog class="goto-dialog" id="goto-details" aria-labelledby="goto-title">' in html
+    assert "Proprietary software. Source code is not publicly available." in html
+    card = html.split('class="project-card project-card-internal"', 1)[1].split('</article>', 1)[0]
+    details = html.split('id="goto-details"', 1)[1].split('</dialog>', 1)[0]
+    assert "<dl" not in card
+
+    content_order = (
+        "Scientific Computing · Software Engineering · Industrial\u00a0R&amp;D",
+        'class="goto-metrics"',
+        ">The Platform</h3>",
+        ">From Concept to Platform</h3>",
+        ">Engineering Capabilities</h3>",
+        ">Creating Organizational Value</h3>",
+    )
+    positions = [details.index(fragment) for fragment in content_order]
+    assert positions == sorted(positions)
+    assert "Engineering Scale" not in html
+    for label, value in (("Lines of Python", "44K+"), ("Git Commits", "400+"), ("Lines of Documentation", "6K+")):
+        metric = f"<dt>{label}</dt><dd>{value}</dd>"
+        assert value not in card
+        assert metric in details
 
 
 def test_project_illustrations_are_mapped_accessible_and_served():
@@ -157,11 +194,8 @@ def test_project_illustrations_are_mapped_accessible_and_served():
         assert 'decoding="async"' in card
         assert '<figcaption' not in card
         assert 'My contribution' not in card
-        if name == "GOTO":
-            assert 'class="project-responsibilities"' in card
-        else:
+        if name != "GOTO":
             assert 'Independent Project' in card
-            assert 'class="project-responsibilities"' not in card
         response = client.get(source)
         assert response.status_code == 200
         assert response.mimetype == "image/webp"
@@ -171,13 +205,14 @@ def test_project_illustrations_are_mapped_accessible_and_served():
         assert f'width="{width}" height="{height}"' in card
 
 
-def test_optimized_images_preserve_pixels_and_link_to_original_figures():
+def test_lossless_images_preserve_pixels_and_publications_link_to_original_figures():
     root = Path(__file__).resolve().parents[1]
     client = create_app(testing=True).test_client()
     html = client.get("/").get_data(as_text=True)
-    originals = [("images/portrait.webp", root / "assets/IMG-2026117_ed.png")]
-    originals.extend((project["image"], root / "assets/originals/projects" /
-                      (Path(project["image"]).stem + ".png")) for project in content.PROJECTS)
+    originals = (
+        ("images/portrait.webp", root / "assets/IMG-2026117_ed.png"),
+        ("images/projects/goto-platform.webp", root / "assets/originals/projects/goto-platform.png"),
+    )
     for image_path, original_path in originals:
         response = client.get(f"/static/{image_path}")
         assert response.status_code == 200

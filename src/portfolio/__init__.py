@@ -1,14 +1,19 @@
 """Flask application for Alex Carvalho's single-page professional portfolio."""
 
-from pathlib import Path
+from hashlib import sha256
 import mimetypes
+from os import fsencode
+from pathlib import Path
 
-from flask import Flask, render_template, send_from_directory
+from flask import Flask, make_response, render_template, send_from_directory
 from jinja2 import StrictUndefined
 from .content import (
     CONTACT, EXPERIENCE, EXPERTISE, EXPERTISE_CATEGORIES, NAVIGATION,
-    PROFILE, PROJECTS, PUBLICATIONS, RESEARCH, validate_content,
+    GOTO_DETAILS, PROFILE, PROJECTS, PUBLICATIONS, RESEARCH, validate_content,
 )
+
+ROOT = Path(__file__).resolve().parents[2]
+PREVIEW_ID = sha256(fsencode(ROOT)).hexdigest()
 
 
 def create_app(testing: bool = False) -> Flask:
@@ -28,11 +33,11 @@ def create_app(testing: bool = False) -> Flask:
     @app.get("/assets/<path:filename>")
     def assets(filename):
         """Serve the shared project images in development and static exports."""
-        return send_from_directory(Path(__file__).resolve().parents[2] / "assets", filename)
+        return send_from_directory(ROOT / "assets", filename)
 
     @app.get("/")
     def home():
-        return render_template(
+        html = render_template(
             "index.html",
             profile=PROFILE,
             research=RESEARCH,
@@ -40,10 +45,14 @@ def create_app(testing: bool = False) -> Flask:
             expertise=EXPERTISE,
             experience=EXPERIENCE,
             projects=PROJECTS,
+            goto_details=GOTO_DETAILS,
             publications=PUBLICATIONS,
             contact=CONTACT,
             expertise_categories=EXPERTISE_CATEGORIES,
         )
+        response = make_response(html)
+        response.headers["X-Portfolio-Preview"] = PREVIEW_ID
+        return response
 
     return app
 

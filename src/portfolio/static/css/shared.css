@@ -11,13 +11,13 @@
   line-height:var(--leading-heading);
   letter-spacing:var(--tracking-heading);
 }
-.body-copy,.project-responsibilities {
+.body-copy {
   font-size:var(--text-body);
   line-height:var(--leading-body);
   color:var(--color-text-muted);
 }
 /* Justify prose without splitting words; keep the final line naturally aligned. */
-.body-copy,.project-responsibilities,.section-lead {
+.body-copy,.section-lead {
   text-align:justify;
   text-align-last:start;
   hyphens:none;
