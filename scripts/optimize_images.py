@@ -1,11 +1,10 @@
-"""Regenerate the committed WebP assets from the original PNGs."""
+"""Regenerate the WebP portrait, GOTO artwork, and research previews."""
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "src/portfolio/static/images"
-PROJECTS = ("goto-platform", "nuflow-genomics", "fraud-classifier-boundary")
 PUBLICATIONS = ("jal-06-00011-g003", "NPh_10_1_013510_f001")
 
 
@@ -23,9 +22,8 @@ def optimize(source, destination, max_size=None):
 
 def main():
     optimize(ROOT / "assets/IMG-2026117_ed.png", OUTPUT / "portrait.webp")
-    for name in PROJECTS:
-        optimize(ROOT / f"assets/originals/projects/{name}.png",
-                 OUTPUT / f"projects/{name}.webp")
+    optimize(ROOT / "assets/originals/projects/goto-platform.png",
+             OUTPUT / "projects/goto-platform.webp")
     for name in PUBLICATIONS:
         optimize(ROOT / f"assets/{name}.png", OUTPUT / f"publications/{name}.webp",
                  max_size=(1600, 1600))

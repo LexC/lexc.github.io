@@ -97,20 +97,22 @@ structure in `base.html`. Rebuild with `npm.cmd run css:build` (or use
 
 ## Updating images
 
-Keep original project illustrations in `assets/originals/projects/`, the original
-portrait in `assets/IMG-2026117_ed.png`, and full-resolution research figures in
-`assets/`. After changing an original, regenerate the web images:
+The source PNGs for the portrait, GOTO artwork, and research figures live in
+`assets/`. After updating one of those sources, regenerate its WebP:
 
 ```powershell
 python scripts/optimize_images.py
 ```
 
 Pillow is included in the development dependencies. The script preserves the
-portrait and project pixels with lossless compression and makes research previews
-no larger than 1600 pixels on either side. It prints each output's dimensions;
-keep the corresponding width and height in `content.py` in sync. Commit both the
-originals and regenerated WebP files. A normal site build uses those committed
-files and does not run image optimization.
+portrait and GOTO pixels with lossless compression and makes research previews
+no larger than 1600 pixels on either side. It prints each output's dimensions.
+Keep the corresponding width and height in `content.py` in sync, and commit the
+updated PNG and WebP files together.
+
+NuFlow and Fraud Classifier use separately supplied WebP artwork in
+`src/portfolio/static/images/projects/`. Replace those files directly and update
+their dimensions in `content.py`. A normal site build uses the committed WebPs.
 
 ## Branding and sharing
 

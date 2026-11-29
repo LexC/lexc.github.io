@@ -25,7 +25,7 @@ See [Development](development.md) for setup and maintenance commands and
 | `src/portfolio/static/js/site.js` | Mobile navigation, active-section tracking, and publication-card sizing. |
 | `assets/` | Original PNGs; referenced research originals are served at `/assets/`. |
 | `src/portfolio/static/images/` | Committed WebP portrait, project images, and research previews. |
-| `scripts/optimize_images.py` | Regenerates WebP files from PNG originals. |
+| `scripts/optimize_images.py` | Regenerates the WebP portrait, GOTO artwork, and research previews from PNG originals. |
 | `scripts/build_brand_assets.py` | Regenerates the favicon variants and optimized sharing JPEG. |
 | `assets/branding/social-card.png` | Editable/replacement source for the sharing image. |
 | `scripts/build.py` | Compiles CSS and exports the static site. |
@@ -47,9 +47,9 @@ See [Development](development.md) for setup and maintenance commands and
   SVG icons and the portrait frame in the templates.
 - Keep the Flask factory and routes small. Build orchestration stays separate,
   import-safe, and usable from any working directory.
-- Original PNGs remain the image sources. WebP derivatives are committed so
-  ordinary builds do not need to regenerate images. Research cards load previews
-  and link to full-resolution originals.
+- The site uses committed WebP images. The portrait, GOTO artwork, and research
+  previews are generated from PNG originals. NuFlow and Fraud Classifier use
+  separate WebP artwork. Research cards link to full-resolution originals.
 - Keep Python environments, dependency folders, caches, generated CSS, and
   `dist/` out of Git. Commit dependency manifests and locks together.
 

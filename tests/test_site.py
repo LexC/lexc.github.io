@@ -1,6 +1,7 @@
 """Rendering, content, and image checks for the portfolio."""
 
 import re
+from html import unescape
 from io import BytesIO
 from pathlib import Path
 from html.parser import HTMLParser
@@ -129,12 +130,9 @@ def test_projects_keep_internal_work_private_and_public_work_linked():
     assert "Internal / Proprietary" in internal
     assert "Integrated Analytical Software Platform" in internal
     descriptions = re.findall(r'<p class="project-description body-copy">(.*?)</p>', internal)
-    assert descriptions == [
-        "Conceived and developed a centralized software platform integrating mathematical computing, "
-        "data processing, numerical validation and workflow automation, while providing a common framework "
-        "for integrating and executing team-developed analytical tools.",
-        "Secured organizational support for its creation and continue to lead its architecture, "
-        "hands-on development, technical standards, code reviews and releases.",
+    goto = next(project for project in content.PROJECTS if project["name"] == "GOTO")
+    assert [unescape(description) for description in descriptions] == [
+        goto["detail"], goto["responsibilities"],
     ]
     assert re.findall(r'<li>(.*?)</li>', internal) == [
         "Scientific Computing", "Software Architecture", "Data Engineering", "Automation", "Technical Leadership",
@@ -207,13 +205,14 @@ def test_project_illustrations_are_mapped_accessible_and_served():
         assert f'width="{width}" height="{height}"' in card
 
 
-def test_optimized_images_preserve_pixels_and_link_to_original_figures():
+def test_lossless_images_preserve_pixels_and_publications_link_to_original_figures():
     root = Path(__file__).resolve().parents[1]
     client = create_app(testing=True).test_client()
     html = client.get("/").get_data(as_text=True)
-    originals = [("images/portrait.webp", root / "assets/IMG-2026117_ed.png")]
-    originals.extend((project["image"], root / "assets/originals/projects" /
-                      (Path(project["image"]).stem + ".png")) for project in content.PROJECTS)
+    originals = (
+        ("images/portrait.webp", root / "assets/IMG-2026117_ed.png"),
+        ("images/projects/goto-platform.webp", root / "assets/originals/projects/goto-platform.png"),
+    )
     for image_path, original_path in originals:
         response = client.get(f"/static/{image_path}")
         assert response.status_code == 200
