@@ -24,12 +24,28 @@ a Python server.
 ## Requirements
 
 - Python 3.12 or later
-- Node.js 22 and npm
-- Git
+- Node.js 22 and npm for manual setup
+- Git for cloning the repository
 
 ## Quick start
 
-Run from PowerShell:
+From an existing checkout on Windows, macOS, or Linux, run:
+
+```sh
+python scripts/setup_pc.py
+```
+
+Use `python3` if that is how Python is installed on your system. Setup creates
+`.venv`, installs the locked Python and npm dependencies, and compiles Tailwind CSS.
+If Node.js and npm are missing, setup installs Node.js 22 into `.venv/node` on
+x64 and ARM64 systems. The static build can use that copy directly.
+
+Start the local preview and open it in your browser with `python scripts/run-site.py`.
+
+Build the site with `.venv\Scripts\python.exe scripts\build.py` on Windows or
+`.venv/bin/python scripts/build.py` on macOS and Linux.
+
+To set up manually in PowerShell, run these commands.
 
 ```powershell
 git clone https://github.com/LexC/lexc.github.io.git

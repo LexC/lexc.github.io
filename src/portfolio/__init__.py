@@ -1,13 +1,13 @@
 """Flask application for Alex Carvalho's single-page professional portfolio."""
 
-from pathlib import Path
 import mimetypes
+from pathlib import Path
 
 from flask import Flask, render_template, send_from_directory
 from jinja2 import StrictUndefined
 from .content import (
     CONTACT, EXPERIENCE, EXPERTISE, EXPERTISE_CATEGORIES, NAVIGATION,
-    PROFILE, PROJECTS, PUBLICATIONS, RESEARCH, validate_content,
+    GOTO_DETAILS, PROFILE, PROJECTS, PUBLICATIONS, RESEARCH, validate_content,
 )
 
 
@@ -40,6 +40,7 @@ def create_app(testing: bool = False) -> Flask:
             expertise=EXPERTISE,
             experience=EXPERIENCE,
             projects=PROJECTS,
+            goto_details=GOTO_DETAILS,
             publications=PUBLICATIONS,
             contact=CONTACT,
             expertise_categories=EXPERTISE_CATEGORIES,

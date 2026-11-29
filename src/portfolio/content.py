@@ -224,16 +224,72 @@ EXPERIENCE = (
     },
 )
 
+GOTO_DETAILS = {
+    "subtitle": "Integrated Analytical Software Platform",
+    "classification": "Scientific Computing · Software Engineering · Industrial\u00a0R&D",
+    "overview": (
+        "GOTO provides a centralized software environment for complex mathematical analysis, numerical "
+        "validation, data processing and workflow automation. It also serves as a common engineering "
+        "framework for integrating, managing and executing analytical tools developed across the team.",
+        "By transforming specialist procedures and independently developed tools into reusable computational "
+        "workflows, GOTO establishes a consistent, extensible and maintainable analytical environment.",
+    ),
+    "role": "Creator · Principal Developer · R&D Team Lead",
+    "contribution": (
+        "Conceived GOTO, secured organizational support and developed its original software framework. "
+        "Established the shared infrastructure for integrating team-developed analytical tools while "
+        "maintaining hands-on responsibility for the platform's architecture, implementation, technical "
+        "standards, code reviews, releases and continued development."
+    ),
+    "metrics": (
+        ("Lines of Python", "44K+"),
+        ("Git Commits", "400+"),
+        ("Lines of Documentation", "6K+"),
+    ),
+    "capabilities": (
+        ("sigma", "Mathematical Computing",
+         "Domain-specific algorithms, numerical reconstruction and computational validation."),
+        ("database", "Data Engineering",
+         "Integration, transformation and reconciliation of heterogeneous analytical data."),
+        ("workflow", "Workflow Automation",
+         "Coordination of multi-stage analytical processes and repetitive technical operations."),
+        ("network", "Modular Platform Architecture",
+         "Common infrastructure for integrating, managing and executing independently developed analytical tools."),
+        ("shield", "Verification & Reliability",
+         "Numerical consistency checks, data integrity mechanisms and software testing."),
+        ("package", "Software Lifecycle Management",
+         "Integrated tool execution, dependency management, software distribution and automated updates."),
+    ),
+    "value": (
+        ("bolt", "Operational Efficiency",
+         "Reduces dependence on repetitive manual procedures through automation."),
+        ("checks", "Process Standardization",
+         "Encodes analytical methodologies into repeatable computational workflows."),
+        ("book", "Knowledge Preservation",
+         "Transforms specialist knowledge into reusable organizational software assets."),
+        ("network", "Collaborative Engineering",
+         "Enables team-developed solutions to become part of a unified, extensible and maintainable software ecosystem."),
+    ),
+    "notice": "Proprietary software. Source code is not publicly available.",
+}
+
 PROJECTS = (
     {
         "name": "GOTO",
-        "category": "Software Platform for Mathematical Analysis",
+        "details_dialog": "goto-details",
+        "category": GOTO_DETAILS["subtitle"],
         "access": "Internal / Proprietary",
         "internal": True,
-        "detail": "GOTO (Game Outcome Testing Optimizer) is an internal Python platform that automates and standardizes mathematical analysis and validation workflows.",
-        "role_label": "My role",
-        "responsibilities": "Initiated and developed the original framework, and now lead the platform's architecture, development, code reviews, releases, and contributors.",
-        "keywords": ("Python", "Software Architecture", "Automation", "Technical Leadership"),
+        "detail": (
+            "Conceived and developed a centralized software platform for mathematical computing, "
+            "data processing, numerical validation and workflow automation, providing a shared framework "
+            "for integrating and executing team-developed analytical tools."
+        ),
+        "responsibilities": (
+            "Secured organizational support for its creation and continue to lead its architecture, "
+            "hands-on development, technical standards, code reviews and releases."
+        ),
+        "keywords": ("Scientific Computing", "Software Architecture", "Data Engineering", "Automation", "Technical Leadership"),
         "image": "images/projects/goto-platform.webp",
         "image_width": 1254,
         "image_height": 1254,

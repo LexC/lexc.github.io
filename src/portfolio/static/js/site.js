@@ -88,6 +88,54 @@
   }, { passive: true });
 })();
 
+
+/* Open the GOTO case study using the project's existing access badge. */
+(() => {
+  const dialog = document.getElementById("goto-details");
+  const trigger = document.querySelector(".project-access-trigger[aria-controls='goto-details']");
+  if (!dialog?.showModal || !trigger) return;
+
+  const closeButton = dialog.querySelector(".goto-close");
+  const scrollArea = dialog.querySelector(".goto-scroll");
+  let backdropPressed = false;
+
+  trigger.addEventListener("click", () => {
+    backdropPressed = false;
+    // Stop any smooth page scroll already in progress when the dialog opens.
+    window.scrollTo({ left: window.scrollX, top: window.scrollY, behavior: "instant" });
+    dialog.showModal();
+    scrollArea.scrollTop = 0;
+  });
+
+  function isBackdrop(event) {
+    if (event.target !== dialog) return false;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right ||
+      event.clientY < top || event.clientY >= bottom;
+  }
+
+  dialog.addEventListener("pointerdown", (event) => {
+    backdropPressed = isBackdrop(event);
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (backdropPressed && isBackdrop(event)) dialog.close();
+    backdropPressed = false;
+  });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const last = event.shiftKey ? closeButton : scrollArea;
+    if (document.activeElement !== last) return;
+    event.preventDefault();
+    (event.shiftKey ? scrollArea : closeButton).focus({ preventScroll: true });
+  });
+
+  dialog.addEventListener("close", () => {
+    if (!dialog.open) trigger.focus({ preventScroll: true });
+  });
+})();
+
 /* Use the tallest publication's copy to size matching 5:4 figure areas. */
 (() => {
   if (!("ResizeObserver" in window)) return;

@@ -29,7 +29,7 @@ See [Development](development.md) for setup and maintenance commands and
 | `scripts/build_brand_assets.py` | Regenerates the favicon variants and optimized sharing JPEG. |
 | `assets/branding/social-card.png` | Editable/replacement source for the sharing image. |
 | `scripts/build.py` | Compiles CSS and exports the static site. |
-| `scripts/run-site.ps1` | Windows helper to start or reuse the local Flask preview. |
+| `scripts/run-site.py` | Starts or reopens the local Flask preview. |
 | `tests/test_site.py` | Rendering, escaping, content, image metadata, and lossless image checks. |
 | `tests/test_export.py` | Real exports, local assets, anchors, ARIA references, and output-directory protection. |
 | `.github/workflows/pages.yml` | Installs dependencies, builds, tests, and deploys successful `main` builds. |
